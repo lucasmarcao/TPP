@@ -1,9 +1,12 @@
 {
   "name": "tpp",
-  "displayName": "TPP",
-  "publisher": "lucas-marcao",
+  "displayName": "lucas-marcao",
+  "publisher": "TPP",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lucasmarcao/TPP.git"},
   "description": "Linguagem pra materia de compiladores tpp",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "main": "./out/extension.js",
   "activationEvents": [
     "onLanguage:tpp"

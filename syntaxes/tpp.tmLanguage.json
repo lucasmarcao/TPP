@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "$schema": "https://raw.githubusercontent.com/lucasmarcao/TPP/main/schema/tpp.schema.json",
   "name": "TPP",
   "scopeName": "source.tpp",
   "patterns": [
@@ -7,7 +7,10 @@
       "include": "#comments"
     },
     {
-      "include": "#strings"
+      "include": "#declarations"
+    },
+    {
+      "include": "#function-definitions"
     },
     {
       "include": "#numbers"
@@ -30,16 +33,61 @@
   ],
   "repository": {
     "comments": {
-      "patterns": []
-    },
-    "strings": {
-      "name": "string.quoted.double.tpp",
-      "begin": "\"",
-      "end": "\"",
       "patterns": [
         {
-          "name": "constant.character.escape.tpp",
-          "match": "\\\\."
+          "name": "comment.block.tpp",
+          "begin": "\\{",
+          "end": "\\}"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "meta.declaration.variable.tpp",
+          "begin": "^(\\s*)(inteiro|flutuante)\\s*:\\s*",
+          "beginCaptures": {
+            "2": {
+              "name": "keyword.type.tpp"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#numbers"
+            },
+            {
+              "include": "#keywords"
+            },
+            {
+              "include": "#operators"
+            },
+            {
+              "include": "#punctuation"
+            },
+            {
+              "include": "#function-calls"
+            },
+            {
+              "include": "#identifiers"
+            }
+          ]
+        }
+      ]
+    },
+    "function-definitions": {
+      "patterns": [
+        {
+          "name": "meta.function.declaration.tpp",
+          "match": "^\\s*(?:(inteiro|flutuante)\\s+)?([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "keyword.type.tpp"
+            },
+            "2": {
+              "name": "entity.name.function.tpp"
+            }
+          }
         }
       ]
     },
@@ -63,11 +111,11 @@
       "patterns": [
         {
           "name": "keyword.control.tpp",
-          "match": "\\b(?:se|então|senão|fim|repita|até|leia|escreva|retorna)\\b"
+          "match": "(?<![A-Za-z0-9_À-ÿ])(?:se|então|senão|fim|repita|até|leia|escreva|retorna)(?![A-Za-z0-9_À-ÿ])"
         },
         {
           "name": "keyword.type.tpp",
-          "match": "\\b(?:inteiro|flutuante)\\b"
+          "match": "(?<![A-Za-z0-9_À-ÿ])(?:inteiro|flutuante)(?![A-Za-z0-9_À-ÿ])"
         }
       ]
     },
@@ -118,6 +166,7 @@
     "function-calls": {
       "patterns": [
         {
+          "name": "meta.function.call.tpp",
           "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
           "captures": {
             "1": {
