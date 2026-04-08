@@ -1,0 +1,30 @@
+{
+  "name": "tpp",
+  "displayName": "TPP",
+  "publisher": "lucas-marcao",
+  "description": "Linguagem pra materia de compiladores tpp",
+  "version": "0.0.1",
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:tpp"
+  ],
+  "engines": {
+    "vscode": "^1.104.1"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "tpp",
+      "aliases": ["TPP", "tpp"],
+      "extensions": [".tpp"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "tpp",
+      "scopeName": "source.tpp",
+      "path": "./syntaxes/tpp.tmLanguage.json"
+    }]
+  }
+}
